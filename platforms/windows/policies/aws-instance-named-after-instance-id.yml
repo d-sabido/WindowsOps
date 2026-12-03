@@ -1,0 +1,11 @@
+- name: Windows - AWS instance named after its instance ID
+  query: SELECT 1 FROM system_info s, ec2_instance_metadata e WHERE e.instance_id != '' AND (LOWER(s.hostname) = LOWER(e.instance_id) OR LOWER(s.hostname) LIKE LOWER(e.instance_id) || '.%');
+  critical: false
+  description: This AWS Windows instance isn't named after its EC2 instance ID, which makes it harder to match the host in Fleet to the instance in AWS.
+  resolution: |
+    Fleet renames the instance automatically by running the "rename-to-ec2-instance-id.ps1" script when this policy fails. The new name takes effect after the instance restarts, so restart it when convenient. Domain-joined instances aren't renamed automatically; rename those with domain credentials.
+  platform: windows
+  labels_include_any:
+    - AWS Windows instances
+  run_script:
+    path: ../scripts/rename-to-ec2-instance-id.ps1
