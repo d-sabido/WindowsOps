@@ -15,6 +15,25 @@
 #
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 name: "💻 Workstations"
+
+###########################################################
+# Fleet settings
+#
+# Report hosts in this fleet that start failing a policy to the
+# webhook listener. A policy is only reported if it has
+# `webhooks_and_tickets_enabled: true`. How often Fleet sends is
+# set by `webhook_settings.interval` in default.yml.
+#
+# Read more:
+#   • https://fleetdm.com/docs/using-fleet/automations
+###########################################################
+settings:
+  webhook_settings:
+    failing_policies_webhook:
+      enable_failing_policies_webhook: true
+      destination_url: $FLEET_ACTIVITIES_WEBHOOK_URL
+      host_batch_size: 0
+
 controls:
   setup_experience:
     ###########################################################
