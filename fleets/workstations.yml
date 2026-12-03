@@ -195,6 +195,13 @@ software:
     #     - Productivity
 
     # Windows apps
+    - slug: zoom/windows # Zoom Workplace (x64) for Windows
+      self_service: true
+      setup_experience: true
+      categories:
+        - Communication
+      post_install_script:
+        path: ../platforms/windows/software/zoom-post-install.ps1
     # …
     # - slug: slack/windows # Slack for Windows
     #   self_service: true
