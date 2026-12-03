@@ -1,0 +1,11 @@
+- name: Windows - Bluetooth file sharing disabled
+  query: SELECT 1 FROM registry WHERE path = 'HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\BTHPORT\Parameters\DisableFsquirt' AND data = '1';
+  critical: false
+  description: This computer allows files to be sent and received over Bluetooth, which can be used to move company data off the device or bring untrusted files onto it.
+  resolution: |
+    Fleet turns this off automatically by running the "disable-bluetooth-file-sharing.ps1" script when this policy fails. If it still fails, contact IT.
+
+    To turn it off by hand, an administrator can set the DWORD value DisableFsquirt to 1 under HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\BTHPORT\Parameters, then reboot.
+  platform: windows
+  run_script:
+    path: ../scripts/disable-bluetooth-file-sharing.ps1
