@@ -8,3 +8,8 @@
   description: Hosts whose uptime is more than 30 days (2,592,000 seconds) since the last reboot
   query: SELECT 1 FROM uptime WHERE total_seconds > 2592000;
   label_membership_type: dynamic
+- name: AWS Windows instances
+  description: Windows hosts running on Amazon EC2
+  query: SELECT 1 FROM system_info WHERE hardware_vendor = 'Amazon EC2';
+  label_membership_type: dynamic
+  platform: windows
