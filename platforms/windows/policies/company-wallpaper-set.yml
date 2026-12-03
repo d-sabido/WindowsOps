@@ -1,0 +1,14 @@
+- name: Windows - Company wallpaper set
+  query: |
+    SELECT 1 WHERE
+      EXISTS (SELECT 1 FROM file WHERE path = 'C:\Windows\Web\Wallpaper\Company\wallpaper.jpg' AND size > 0)
+      AND EXISTS (SELECT 1 FROM registry WHERE path = 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\PersonalizationCSP\DesktopImagePath' AND data = 'C:\Windows\Web\Wallpaper\Company\wallpaper.jpg')
+      AND EXISTS (SELECT 1 FROM registry WHERE path = 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\PersonalizationCSP\DesktopImageStatus' AND data = '1')
+      AND EXISTS (SELECT 1 FROM registry WHERE path = 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\PersonalizationCSP\DesktopImageUrl' AND data = 'https://d7hftxdivxxvm.cloudfront.net/?height=2000&quality=85&resize_to=fit&src=https%3A%2F%2Fartsy-media-uploads.s3.amazonaws.com%2F2RNK1P0BYVrSCZEy_Sd1Ew%252F3417757448_4a6bdf36ce_o.jpg&width=2000');
+  critical: false
+  description: This computer isn't using the company desktop wallpaper.
+  resolution: |
+    Fleet sets the company wallpaper automatically by running the "set-company-wallpaper.ps1" script when this policy fails. The new wallpaper appears the next time you sign in. If this policy keeps failing, contact IT.
+  platform: windows
+  run_script:
+    path: ../scripts/set-company-wallpaper.ps1
