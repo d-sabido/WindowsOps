@@ -21,7 +21,7 @@ org_settings:
     # Read more:
     #   • https://fleetdm.com/docs/configuration/yaml-files#org-info
     ###########################################################
-    org_name: WindowsOps
+    org_name: "Ctrl+Alt+Deploy"
 
   server_settings:
     ###########################################################
@@ -32,6 +32,17 @@ org_settings:
     # configurations.
     ###########################################################
     server_url: $FLEET_URL
+
+  fleet_desktop:
+    ###########################################################
+    # Where end users land when they click "About Fleet" in the
+    # Fleet Desktop menu to see what's being managed on their
+    # computer. Requires Fleet Premium.
+    #
+    # Read more:
+    #   • https://fleetdm.com/docs/configuration/yaml-files#fleet-desktop
+    ###########################################################
+    transparency_url: "https://pointerpointer.com"
 
   ###########################################################
   # Uncomment to use single sign-on (SSO) for admins accessing Fleet.
