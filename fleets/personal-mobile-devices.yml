@@ -17,6 +17,20 @@
 #
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 name: "📱🔐 Personal mobile devices"
+
+###########################################################
+# Fleet settings
+#
+# Report hosts in this fleet that start failing a policy to the
+# webhook listener (same destination as Workstations).
+###########################################################
+settings:
+  webhook_settings:
+    failing_policies_webhook:
+      enable_failing_policies_webhook: true
+      destination_url: $FLEET_ACTIVITIES_WEBHOOK_URL
+      host_batch_size: 0
+
 controls:
   setup_experience:
     ###########################################################
@@ -80,9 +94,42 @@ controls:
     grace_period_days: 7
 
 ###########################################################
+# Policies & automations
+#
+# Kept inline (not in platforms/windows/policies/) because the
+# Workstations fleet loads that folder, and this policy installs
+# software that only this fleet defines.
+###########################################################
+policies:
+  - name: Windows - Cloudflare WARP installed
+    query: SELECT 1 FROM programs WHERE name LIKE 'Cloudflare One Client%' OR name LIKE 'Cloudflare WARP%';
+    critical: false
+    description: Cloudflare WARP (Cloudflare One Client) isn't installed on this computer.
+    resolution: |
+      Fleet installs and configures Cloudflare WARP automatically when this policy fails. If it keeps failing, contact IT.
+    platform: windows
+    install_software:
+      fleet_maintained_app_slug: cloudflare-warp/windows
+    webhooks_and_tickets_enabled: true
+
+###########################################################
 # Apps to make available from the Apple App Store or Google Play
 ###########################################################
 software:
+  ###########################################################
+  # Fleet-maintained apps
+  #
+  # Cloudflare WARP for Windows: installed by the "Windows -
+  # Cloudflare WARP installed" policy above, configured by the
+  # post-install script, and kept out of self-service.
+  ###########################################################
+  fleet_maintained_apps:
+    - slug: cloudflare-warp/windows # Cloudflare One Client (WARP) for Windows
+      self_service: false
+      post_install_script:
+        path: ../platforms/windows/software/cloudflare-warp-post-install.ps1
+
+
   app_store_apps:
     ###########################################################
     # iOS apps
