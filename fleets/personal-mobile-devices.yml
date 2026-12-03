@@ -68,6 +68,17 @@ controls:
   #   deadline: "2030-04-01"
   #   minimum_version: "18.5"
 
+  ###########################################################
+  # Windows updates for personal Windows devices: install within
+  # 30 days, then 7 more days before a forced restart.
+  #
+  # Read more:
+  #   • https://fleetdm.com/docs/configuration/yaml-files#windows-updates
+  ###########################################################
+  windows_updates:
+    deadline_days: 30
+    grace_period_days: 7
+
 ###########################################################
 # Apps to make available from the Apple App Store or Google Play
 ###########################################################
