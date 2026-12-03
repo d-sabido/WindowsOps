@@ -128,6 +128,8 @@ software:
       self_service: false
       post_install_script:
         path: ../platforms/windows/software/cloudflare-warp-post-install.ps1
+    - slug: google-chrome/windows # Google Chrome for Windows
+      self_service: true
 
 
   app_store_apps:
