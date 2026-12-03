@@ -99,9 +99,9 @@ controls:
   #   deadline: "2030-04-01"
   #   minimum_version: "26.0"
   #   update_new_hosts: true
-  # windows_updates:
-  #   deadline_days: 7
-  #   grace_period_days: 2
+  windows_updates:
+    deadline_days: 14
+    grace_period_days: 3
 
   ###########################################################
   # Script library
