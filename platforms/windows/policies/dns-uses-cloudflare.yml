@@ -1,0 +1,20 @@
+- name: Windows - DNS uses Cloudflare 1.1.1.1
+  query: |
+    SELECT 1 WHERE
+      EXISTS (SELECT 1 FROM system_info WHERE hardware_vendor = 'Amazon EC2')
+      OR NOT EXISTS (
+        SELECT 1 FROM interface_details
+        WHERE physical_adapter = 1
+          AND connection_status = '2'
+          AND dns_server_search_order NOT LIKE '%1.1.1.1%'
+      );
+  critical: false
+  description: This computer resolves DNS through a server other than Cloudflare (1.1.1.1) on at least one connected network adapter.
+  resolution: |
+    Fleet fixes this automatically by running the "set-cloudflare-dns.ps1" script when this policy fails. It sets DNS to Cloudflare (1.1.1.1 and 1.0.0.1) on each connected network adapter. If this policy keeps failing, contact IT.
+  platform: windows
+  labels_exclude_any:
+    - AWS Windows instances
+  run_script:
+    path: ../scripts/set-cloudflare-dns.ps1
+  webhooks_and_tickets_enabled: true
