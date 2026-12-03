@@ -9,3 +9,4 @@
   platform: windows
   run_script:
     path: ../scripts/disable-bluetooth-file-sharing.ps1
+  webhooks_and_tickets_enabled: true

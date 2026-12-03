@@ -59,6 +59,24 @@ org_settings:
       enable_activities_webhook: true
       destination_url: $FLEET_ACTIVITIES_WEBHOOK_URL
 
+    ###########################################################
+    # Report hosts that start failing a policy. Applies to global
+    # policies; each fleet sets its own destination under
+    # `settings.webhook_settings` in its fleet file. A policy is
+    # only reported if it has `webhooks_and_tickets_enabled: true`.
+    #
+    # Read more:
+    #   • https://fleetdm.com/docs/using-fleet/automations
+    ###########################################################
+    failing_policies_webhook:
+      enable_failing_policies_webhook: true
+      destination_url: $FLEET_ACTIVITIES_WEBHOOK_URL
+      host_batch_size: 0
+
+    # How often Fleet checks for failing policies (and host status)
+    # and sends webhooks. Fleet's default is 24h.
+    interval: 15m
+
   ###########################################################
   # Uncomment to use single sign-on (SSO) for admins accessing Fleet.
   #
