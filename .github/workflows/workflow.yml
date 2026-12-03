@@ -84,3 +84,6 @@ jobs:
           # or that never expires.)
           ###########################################################
           FLEET_API_TOKEN: ${{ secrets.FLEET_API_TOKEN }}
+
+          # Destination for the activities webhook in default.yml.
+          FLEET_ACTIVITIES_WEBHOOK_URL: ${{ secrets.FLEET_ACTIVITIES_WEBHOOK_URL }}

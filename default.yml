@@ -44,6 +44,21 @@ org_settings:
     ###########################################################
     transparency_url: "https://pointerpointer.com"
 
+  webhook_settings:
+    ###########################################################
+    # Send every activity (logins, policy and script changes,
+    # host enrollments, and so on) to an outside endpoint.
+    #
+    # The URL is a CI secret (FLEET_ACTIVITIES_WEBHOOK_URL)
+    # so it isn't published in this public repository.
+    #
+    # Read more:
+    #   • https://fleetdm.com/docs/configuration/yaml-files#webhook-settings
+    ###########################################################
+    activities_webhook:
+      enable_activities_webhook: true
+      destination_url: $FLEET_ACTIVITIES_WEBHOOK_URL
+
   ###########################################################
   # Uncomment to use single sign-on (SSO) for admins accessing Fleet.
   #
